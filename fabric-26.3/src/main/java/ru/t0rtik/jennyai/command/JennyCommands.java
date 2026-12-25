@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntitySpawnReason;
 import ru.t0rtik.jennyai.entity.JennyEntities;
@@ -24,14 +25,15 @@ public final class JennyCommands {
         dispatcher.register(Commands.literal("jenny")
                 .then(Commands.literal("summon").executes(ctx -> {
                     ServerPlayer player = ctx.getSource().getPlayerOrException();
-                    JennyEntity jenny = JennyEntities.JENNY.create(player.serverLevel(), EntitySpawnReason.COMMAND);
+                    ServerLevel level = serverLevel(player);
+                    JennyEntity jenny = JennyEntities.JENNY.create(level, EntitySpawnReason.COMMAND);
                     if (jenny == null) {
                         player.sendSystemMessage(Component.literal("Jenny не смогла появиться в этом измерении."));
                         return 0;
                     }
                     jenny.setPos(player.getX() + 1.4, player.getY(), player.getZ() + 1.0);
                     jenny.follow(player);
-                    player.serverLevel().addFreshEntity(jenny);
+                    level.addFreshEntity(jenny);
                     player.sendSystemMessage(Component.literal("§dJenny: §fЯ здесь, милый! ♥"));
                     return 1;
                 }))
@@ -85,6 +87,10 @@ public final class JennyCommands {
     }
 
     private static List<JennyEntity> nearby(ServerPlayer player) {
-        return player.serverLevel().getEntitiesOfClass(JennyEntity.class, player.getBoundingBox().inflate(64.0));
+        return serverLevel(player).getEntitiesOfClass(JennyEntity.class, player.getBoundingBox().inflate(64.0));
+    }
+
+    private static ServerLevel serverLevel(ServerPlayer player) {
+        return (ServerLevel) player.level();
     }
 }

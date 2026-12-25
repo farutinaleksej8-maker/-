@@ -5,7 +5,6 @@ import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
 import com.geckolib.animation.AnimationController;
 import com.geckolib.animation.RawAnimation;
-import com.geckolib.constant.DefaultAnimations;
 import com.geckolib.util.GeckoLibUtil;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -113,10 +112,10 @@ public class JennyEntity extends PathfinderMob implements GeoEntity {
         if (hand == InteractionHand.MAIN_HAND && !level().isClientSide()) {
             if (followTarget == null) {
                 follow(player);
-                player.displayClientMessage(Component.literal("§dJenny: §fЯ рядом, не отставай от меня ♥"), true);
+                player.sendSystemMessage(Component.literal("§dJenny: §fЯ рядом, не отставай от меня ♥"));
             } else {
                 stay();
-                player.displayClientMessage(Component.literal("§dJenny: §fХорошо, подожду здесь."), true);
+                player.sendSystemMessage(Component.literal("§dJenny: §fХорошо, подожду здесь."));
             }
         }
         return InteractionResult.SUCCESS;
