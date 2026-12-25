@@ -12,14 +12,14 @@ import net.minecraft.world.World;
 
 public class CommandJenny extends CommandBase {
     @Override public String getName() { return "jenny"; }
-    @Override public String getUsage(ICommandSender sender) { return "/jenny <spawn|come|stay|house|wave|dance|heart|hug|bow|laugh|cheer|kiss|help>"; }
+    @Override public String getUsage(ICommandSender sender) { return "/jenny <spawn|come|stay|house|wave|dance|heart|hug|bow|laugh|cheer|kiss|status|help>"; }
 
     @Override
     public void execute(MinecraftServer server, ICommandSender sender, String[] args) {
         if (!(sender instanceof EntityPlayer)) { sender.sendMessage(new TextComponentString("Команда доступна игроку.")); return; }
         EntityPlayer player = (EntityPlayer)sender;
         if (args.length == 0 || "help".equalsIgnoreCase(args[0]) || "помощь".equalsIgnoreCase(args[0])) {
-            say(player, "Команды: spawn, come, stay, house, wave, dance, heart, hug, bow, laugh, cheer, kiss");
+            say(player, "Команды: spawn, come, stay, house, wave, dance, heart, hug, bow, laugh, cheer, kiss, status");
             return;
         }
         String action = args[0].toLowerCase();
