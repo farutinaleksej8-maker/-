@@ -72,6 +72,40 @@ public class ModelJenny extends ModelBase {
                 leftArm.rotateAngleZ = 0.35F;
                 rightArm.rotateAngleZ = -0.35F;
                 head.rotateAngleX -= 0.12F;
+            } else if (animation == 4) {
+                leftArm.rotateAngleX = -1.05F;
+                rightArm.rotateAngleX = -1.05F;
+                leftArm.rotateAngleZ = -0.42F;
+                rightArm.rotateAngleZ = 0.42F;
+                body.rotateAngleX = -0.06F;
+            } else if (animation == 5) {
+                body.rotateAngleX = 0.28F;
+                head.rotateAngleX += 0.42F;
+                leftArm.rotateAngleX = -0.15F;
+                rightArm.rotateAngleX = -0.15F;
+                leftArm.rotateAngleZ = 0.18F;
+                rightArm.rotateAngleZ = -0.18F;
+            } else if (animation == 6) {
+                float laugh = (float)Math.sin(age * 0.7F);
+                body.rotateAngleX = 0.08F + Math.abs(laugh) * 0.12F;
+                head.rotateAngleZ = laugh * 0.13F;
+                leftArm.rotateAngleX = -0.9F;
+                rightArm.rotateAngleX = -0.9F;
+                leftArm.rotateAngleZ = 0.22F;
+                rightArm.rotateAngleZ = -0.22F;
+            } else if (animation == 7) {
+                float cheer = (float)Math.sin(age * 0.32F) * 0.12F;
+                leftArm.rotateAngleX = -2.75F + cheer;
+                rightArm.rotateAngleX = -2.75F - cheer;
+                leftArm.rotateAngleZ = 0.18F;
+                rightArm.rotateAngleZ = -0.18F;
+                body.rotateAngleY = (float)Math.sin(age * 0.4F) * 0.08F;
+            } else if (animation == 8) {
+                rightArm.rotateAngleX = -2.15F;
+                rightArm.rotateAngleZ = -0.48F;
+                leftArm.rotateAngleX = -0.35F;
+                head.rotateAngleX -= 0.08F;
+                head.rotateAngleZ = (float)Math.sin(age * 0.18F) * 0.05F;
             }
         }
     }
