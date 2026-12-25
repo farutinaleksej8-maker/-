@@ -11,7 +11,7 @@ import net.minecraft.entity.Entity;
  */
 public class ModelJenny extends ModelBase {
     public final ModelRenderer head, body, leftArm, rightArm, leftLeg, rightLeg;
-    public final ModelRenderer hairBack, hairLeft, hairRight;
+    public final ModelRenderer hairBack, hairLeft, hairRight, hairFringe;
 
     public ModelJenny() {
         textureWidth = 128;
@@ -49,7 +49,10 @@ public class ModelJenny extends ModelBase {
         hairRight = new ModelRenderer(this, 24, 32);
         hairRight.mirror = true;
         hairRight.addBox(2.5F, -2F, -1F, 2, 10, 5, 0.1F);
+        hairFringe = new ModelRenderer(this, 0, 32);
+        hairFringe.addBox(-4.1F, -8.2F, -4.45F, 8, 3, 1, 0.12F);
         head.addChild(hairBack);
+        head.addChild(hairFringe);
         head.addChild(hairLeft);
         head.addChild(hairRight);
     }
@@ -86,6 +89,9 @@ public class ModelJenny extends ModelBase {
         hairRight.rotateAngleX = 0F;
         hairRight.rotateAngleY = 0F;
         hairRight.rotateAngleZ = 0F;
+        hairFringe.rotateAngleX = 0F;
+        hairFringe.rotateAngleY = 0F;
+        hairFringe.rotateAngleZ = 0F;
 
         float walk = (float)Math.cos(limbSwing * 0.6662F) * 1.25F * limbSwingAmount;
         rightLeg.rotateAngleX = walk;
