@@ -12,14 +12,14 @@ import net.minecraft.world.World;
 
 public class CommandJenny extends CommandBase {
     @Override public String getName() { return "jenny"; }
-    @Override public String getUsage(ICommandSender sender) { return "/jenny <spawn|come|stay|house|wave|dance|heart|help>"; }
+    @Override public String getUsage(ICommandSender sender) { return "/jenny <spawn|come|stay|house|wave|dance|heart|hug|bow|laugh|cheer|kiss|help>"; }
 
     @Override
     public void execute(MinecraftServer server, ICommandSender sender, String[] args) {
         if (!(sender instanceof EntityPlayer)) { sender.sendMessage(new TextComponentString("Команда доступна игроку.")); return; }
         EntityPlayer player = (EntityPlayer)sender;
         if (args.length == 0 || "help".equalsIgnoreCase(args[0]) || "помощь".equalsIgnoreCase(args[0])) {
-            say(player, "Команды: spawn, come, stay, house, wave, dance, heart");
+            say(player, "Команды: spawn, come, stay, house, wave, dance, heart, hug, bow, laugh, cheer, kiss");
             return;
         }
         String action = args[0].toLowerCase();
@@ -41,7 +41,7 @@ public class CommandJenny extends CommandBase {
             emote(player, 2, "Смотри, как я умею!");
         } else if ("heart".equals(action) || "сердечко".equals(action)) {
             emote(player, 3, "Лови сердечко!");
-        } else if ("house".equals(action) || "дом".equals(action)) {
+        } else if ("hug".equals(action) || "обними".equals(action)) {\n            emote(player, 4, "Обнимашки!");\n        } else if ("bow".equals(action) || "поклонись".equals(action)) {\n            emote(player, 5, "Рада тебя видеть!");\n        } else if ("laugh".equals(action) || "смейся".equals(action)) {\n            emote(player, 6, "Ахаха!");\n        } else if ("cheer".equals(action) || "ура".equals(action)) {\n            emote(player, 7, "Ура! Получилось!");\n        } else if ("kiss".equals(action) || "поцелуй".equals(action)) {\n            emote(player, 8, "Лови воздушный поцелуй!");\n        } else if ("house".equals(action) || "дом".equals(action)) {
             buildStarterHouse(player);
         } else {
             say(player, "Пока не знаю эту команду. Напиши /jenny help.");
