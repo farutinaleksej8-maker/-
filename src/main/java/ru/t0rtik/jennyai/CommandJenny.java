@@ -41,7 +41,17 @@ public class CommandJenny extends CommandBase {
             emote(player, 2, "Смотри, как я умею!");
         } else if ("heart".equals(action) || "сердечко".equals(action)) {
             emote(player, 3, "Лови сердечко!");
-        } else if ("hug".equals(action) || "обними".equals(action)) {\n            emote(player, 4, "Обнимашки!");\n        } else if ("bow".equals(action) || "поклонись".equals(action)) {\n            emote(player, 5, "Рада тебя видеть!");\n        } else if ("laugh".equals(action) || "смейся".equals(action)) {\n            emote(player, 6, "Ахаха!");\n        } else if ("cheer".equals(action) || "ура".equals(action)) {\n            emote(player, 7, "Ура! Получилось!");\n        } else if ("kiss".equals(action) || "поцелуй".equals(action)) {\n            emote(player, 8, "Лови воздушный поцелуй!");\n        } else if ("house".equals(action) || "дом".equals(action)) {
+        } else if ("hug".equals(action) || "обними".equals(action)) {
+            emote(player, 4, "Обнимашки!");
+        } else if ("bow".equals(action) || "поклонись".equals(action)) {
+            emote(player, 5, "Рада тебя видеть!");
+        } else if ("laugh".equals(action) || "смейся".equals(action)) {
+            emote(player, 6, "Ахаха!");
+        } else if ("cheer".equals(action) || "ура".equals(action)) {
+            emote(player, 7, "Ура! Получилось!");
+        } else if ("kiss".equals(action) || "поцелуй".equals(action)) {
+            emote(player, 8, "Лови воздушный поцелуй!");
+        } else if ("house".equals(action) || "дом".equals(action)) {
             buildStarterHouse(player);
         } else {
             say(player, "Пока не знаю эту команду. Напиши /jenny help.");
