@@ -1,16 +1,11 @@
 [
   {
     "modid": "jennyai",
-    "name": "Jenny AI",
-    "description": "A starter companion mod for Minecraft 1.12.2 Forge.",
+    "name": "Jenny AI Companion",
+    "description": "A companion prototype with follow, stay, custom model animation and starter house construction.",
     "version": "${version}",
     "mcversion": "${mcversion}",
-    "url": "",
-    "updateUrl": "",
     "authorList": ["T0rtik"],
-    "credits": "",
-    "logoFile": "",
-    "screenshots": [],
     "dependencies": []
   }
 ]

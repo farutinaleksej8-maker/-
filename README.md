@@ -1,20 +1,21 @@
-# Jenny AI — Minecraft 1.12.2 Forge
+# Jenny AI Companion — Minecraft 1.12.2 Forge
 
-This repository currently contains a **minimal buildable starter mod**, not the previously described full-featured companion.
+This is an actively developing starter companion mod. It is not a port or copy of the original Jenny Mod.
+
+## Implemented in 0.2.0
+- Forge 1.12.2 mod entry point and entity registration.
+- Summonable Jenny companion: `/jenny spawn`.
+- Follow/stay commands: `/jenny come`, `/jenny stay`.
+- Right-click toggles stay/follow.
+- Custom articulated ModelRenderer model with idle sway, head tracking, arm and leg walk cycles, and hair sway.
+- Starter wooden house blueprint: `/jenny house`.
+- GitHub Actions build for Forge 1.12.2.
+
+## In-game
+Run `/jenny help` for commands. Jenny follows the player after spawning. Right-click her to toggle following.
 
 ## Build
-Push to `main` or open **Actions → Build Jenny AI (Forge 1.12.2)** and run the workflow manually.
+GitHub Actions uses Temurin Java 8 and Gradle 4.10.3. Push to main or manually run the workflow. Download the JAR from the workflow Artifacts section.
 
-The workflow uses Java 8 and Gradle 4.10.3, then uploads `build/libs/*.jar` as the artifact `JennyAI-Forge-1.12.2-JAR`.
-
-## In-game test
-After installing the JAR into the Forge 1.12.2 `mods` folder, run:
-- `/jenny`
-- `/jenny привет`
-
-## Current scope
-- Forge 1.12.2 mod entry point
-- Basic server command registration
-- GitHub Actions JAR build
-
-Voice chat, AI model integration, custom 3D model, animations, first-person scenes, persistent character memory, and autonomous building are **not implemented yet**.
+## Not implemented yet
+Natural-language LLM conversation, microphone speech recognition, text-to-speech, screenshot vision, persistent memory, advanced animation library, first-person scenes, custom HD texture art, and robust multi-blueprint construction are future work. The current model uses Minecraft ModelRenderer cuboids and needs a proper authored texture.
