@@ -72,6 +72,7 @@ public class EntityJenny extends EntityTameable {
     public void playAnimation(int id) {
         if (id < 0 || id > 8) id = 0;
         dataManager.set(ANIMATION, id);
+        setSitting(id != 0); // Hold position while an emote is playing.
         // Long looping emotes get enough time to be seen; short gestures stay snappy.
         switch (id) {
             case 2: animationTicks = 180; break; // dance: 9 seconds
@@ -87,7 +88,10 @@ public class EntityJenny extends EntityTameable {
         super.onLivingUpdate();
         if (!world.isRemote && animationTicks > 0) {
             animationTicks--;
-            if (animationTicks == 0) dataManager.set(ANIMATION, 0);
+            if (animationTicks == 0) {
+                dataManager.set(ANIMATION, 0);
+                setSitting(false);
+            }
         }
         if (world.isRemote && isEntityAlive() && ticksExisted % 40 == 0) {
             world.spawnParticle(EnumParticleTypes.VILLAGER_HAPPY,
