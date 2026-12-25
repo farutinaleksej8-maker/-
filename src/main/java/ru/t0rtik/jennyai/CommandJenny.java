@@ -51,7 +51,10 @@ public class CommandJenny extends CommandBase {
             emote(player, 7, "Ура! Получилось!");
         } else if ("kiss".equals(action) || "поцелуй".equals(action)) {
             emote(player, 8, "Лови воздушный поцелуй!");
-        } else if ("house".equals(action) || "дом".equals(action)) {
+        } else if ("status".equals(action) || "статус".equals(action)) {
+            int count = nearby(player).size();
+            say(player, count == 0 ? "Я пока не рядом. Напиши /jenny spawn." : "Я рядом! Компаньонов поблизости: " + count + ".");
+        } else if ("house".equals(action) || "дом".equals(action) || "build".equals(action)) {
             buildStarterHouse(player);
         } else {
             say(player, "Пока не знаю эту команду. Напиши /jenny help.");
@@ -90,7 +93,16 @@ public class CommandJenny extends CommandBase {
         }
         set(world, origin.add(0, 1, -radius), Blocks.AIR.getDefaultState());
         set(world, origin.add(0, 2, -radius), Blocks.AIR.getDefaultState());
-        say(player, "Готово! Построила небольшой деревянный дом. Следом добавим выбор проектов.");
+        for (int z : new int[] {-1, 1}) {
+            set(world, origin.add(-radius, 2, z), Blocks.GLASS.getDefaultState());
+            set(world, origin.add(radius, 2, z), Blocks.GLASS.getDefaultState());
+        }
+        for (int x : new int[] {-2, 2}) {
+            set(world, origin.add(x, 1, -2), Blocks.TORCH.getDefaultState());
+            set(world, origin.add(x, 1, 2), Blocks.TORCH.getDefaultState());
+        }
+        for (int x = -radius; x <= radius; x++) set(world, origin.add(x, 5, 0), roof);
+        say(player, "Готово! Домик с окнами, освещением и приподнятым коньком крыши.");
     }
 
     private void set(World world, BlockPos pos, IBlockState state) {
