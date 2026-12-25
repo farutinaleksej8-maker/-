@@ -5,6 +5,7 @@ import net.minecraft.entity.ai.EntityAIFollowOwner;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
 import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.ai.EntityAILookIdle;
+import net.minecraft.entity.ai.EntityAISit;
 import net.minecraft.entity.passive.EntityTameable;
 import net.minecraft.entity.EntityAgeable;
 import net.minecraft.entity.player.EntityPlayer;
@@ -13,16 +14,17 @@ import net.minecraft.network.datasync.DataSerializers;
 import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.util.EnumHand;
 import net.minecraft.util.EnumParticleTypes;
+import net.minecraft.util.text.TextComponentString;
 import net.minecraft.world.World;
 
 public class EntityJenny extends EntityTameable {
-    private static final DataParameter<Integer> ANIMATION = EntityDataManager.createKey(EntityJenny.class, DataSerializers.VARINT);
-    private boolean staying;
+    private static final DataParameter<Integer> ANIMATION =
+        EntityDataManager.createKey(EntityJenny.class, DataSerializers.VARINT);
     private int animationTicks;
 
     public EntityJenny(World world) {
         super(world);
-        setSize(0.55F, 1.85F);
+        setSize(0.62F, 1.85F);
         setTamed(true);
     }
 
@@ -34,10 +36,12 @@ public class EntityJenny extends EntityTameable {
 
     @Override
     protected void initEntityAI() {
-        tasks.addTask(1, new EntityAIFollowOwner(this, 1.05D, 3.0F, 1.8F));
-        tasks.addTask(2, new EntityAIWander(this, 0.75D));
-        tasks.addTask(3, new EntityAIWatchClosest(this, EntityPlayer.class, 8.0F));
-        tasks.addTask(4, new EntityAILookIdle(this));
+        // Sit has higher priority than follow/wander, so stay really means stay.
+        tasks.addTask(1, new EntityAISit(this));
+        tasks.addTask(2, new EntityAIFollowOwner(this, 1.10D, 3.0F, 1.8F));
+        tasks.addTask(3, new EntityAIWander(this, 0.75D));
+        tasks.addTask(4, new EntityAIWatchClosest(this, EntityPlayer.class, 8.0F));
+        tasks.addTask(5, new EntityAILookIdle(this));
     }
 
     @Override
@@ -52,13 +56,30 @@ public class EntityJenny extends EntityTameable {
         setOwnerId(player.getUniqueID());
     }
 
-    public boolean isStaying() { return staying; }
-    public void setStaying(boolean value) { staying = value; }
-    public int getAnimation() { return dataManager.get(ANIMATION); }
+    public boolean isStaying() {
+        return isSitting();
+    }
+
+    public void setStaying(boolean value) {
+        setSitting(value);
+        if (value) getNavigator().clearPath();
+    }
+
+    public int getAnimation() {
+        return dataManager.get(ANIMATION);
+    }
 
     public void playAnimation(int id) {
+        if (id < 0 || id > 8) id = 0;
         dataManager.set(ANIMATION, id);
-        animationTicks = 50;
+        // Long looping emotes get enough time to be seen; short gestures stay snappy.
+        switch (id) {
+            case 2: animationTicks = 180; break; // dance: 9 seconds
+            case 6: animationTicks = 90; break;  // laugh
+            case 1: case 7: animationTicks = 70; break;
+            case 3: case 4: case 5: case 8: animationTicks = 55; break;
+            default: animationTicks = 0; break;
+        }
     }
 
     @Override
@@ -68,11 +89,9 @@ public class EntityJenny extends EntityTameable {
             animationTicks--;
             if (animationTicks == 0) dataManager.set(ANIMATION, 0);
         }
-        if (staying && getOwner() != null && getDistanceSq(getOwner()) > 4.0D) {
-            getNavigator().clearPath();
-        }
         if (world.isRemote && isEntityAlive() && ticksExisted % 40 == 0) {
-            world.spawnParticle(EnumParticleTypes.VILLAGER_HAPPY, posX, posY + height + 0.15D, posZ, 0.0D, 0.02D, 0.0D);
+            world.spawnParticle(EnumParticleTypes.VILLAGER_HAPPY,
+                posX, posY + height + 0.15D, posZ, 0.0D, 0.02D, 0.0D);
         }
     }
 
@@ -81,17 +100,30 @@ public class EntityJenny extends EntityTameable {
         if (!world.isRemote) {
             if (getOwnerId() == null || player.getUniqueID().equals(getOwnerId())) {
                 setOwner(player);
-                staying = !staying;
-                player.sendMessage(new net.minecraft.util.text.TextComponentString(staying ? "§dJenny: §fХорошо, останусь здесь." : "§dJenny: §fИду за тобой!"));
+                setStaying(!isStaying());
+                player.sendMessage(new TextComponentString(isStaying()
+                    ? "§dJenny: §fХорошо, останусь здесь."
+                    : "§dJenny: §fИду за тобой!"));
             } else {
-                player.sendMessage(new net.minecraft.util.text.TextComponentString("§dJenny: §fЯ уже сопровождаю другого игрока."));
+                player.sendMessage(new TextComponentString(
+                    "§dJenny: §fЯ уже сопровождаю другого игрока."));
             }
         }
         return true;
     }
 
-    @Override public EntityAgeable createChild(EntityAgeable mate) { return null; }
+    @Override
+    public EntityAgeable createChild(EntityAgeable mate) {
+        return null;
+    }
 
-    @Override public boolean canBeLeashedTo(EntityPlayer player) { return false; }
-    @Override public boolean isBreedingItem(net.minecraft.item.ItemStack stack) { return false; }
+    @Override
+    public boolean canBeLeashedTo(EntityPlayer player) {
+        return false;
+    }
+
+    @Override
+    public boolean isBreedingItem(net.minecraft.item.ItemStack stack) {
+        return false;
+    }
 }
