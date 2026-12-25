@@ -1,0 +1,40 @@
+name: Build Jenny AI (Fabric 26.3)
+
+on:
+  push:
+    branches: [jenny-fabric-26.3]
+    paths:
+      - "fabric-26.3/**"
+      - ".github/workflows/build-jenny-fabric-263.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.9.4"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install texture generator dependency
+        run: python -m pip install pillow
+      - name: Generate outfit textures
+        working-directory: fabric-26.3
+        run: python tools/generate_textures.py
+      - name: Build Fabric mod
+        working-directory: fabric-26.3
+        run: gradle --no-daemon clean build --stacktrace
+      - name: Upload Jenny JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: JennyAI-Fabric-26.3
+          path: fabric-26.3/build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 14

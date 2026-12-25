@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "jennyai",
+  "version": "${version}",
+  "name": "Jenny AI Companion",
+  "description": "Adult romantic Minecraft companion with outfits, commands and local voice AI.",
+  "authors": ["T0rtik"],
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["ru.t0rtik.jennyai.JennyAI"],
+    "client": ["ru.t0rtik.jennyai.client.JennyClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": ">=0.170.0",
+    "geckolib": ">=5.5.7"
+  }
+}
