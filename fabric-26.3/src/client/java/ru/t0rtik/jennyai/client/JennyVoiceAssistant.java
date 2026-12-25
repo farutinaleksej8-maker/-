@@ -27,10 +27,10 @@ public final class JennyVoiceAssistant {
     private JennyVoiceAssistant() {}
 
     public static void listen(Minecraft client) {
-        if (!BUSY.compareAndSet(false, true)) return;
-        client.player.displayClientMessage(Component.literal("§dJenny: §fСлушаю тебя…"), true);
+        if (client.player == null || !BUSY.compareAndSet(false, true)) return;
+        client.player.sendSystemMessage(Component.literal("§dJenny: §fСлушаю тебя…"));
 
-        String context = "Minecraft " + (client.level == null ? "" : client.level.dimension().location())
+        String context = "Minecraft " + (client.level == null ? "" : client.level.dimension().toString())
                 + "; health=" + client.player.getHealth()
                 + "; food=" + client.player.getFoodData().getFoodLevel()
                 + "; position=" + client.player.blockPosition()
@@ -60,7 +60,7 @@ public final class JennyVoiceAssistant {
 
                 client.execute(() -> {
                     if (client.player != null) {
-                        client.player.displayClientMessage(Component.literal("§dJenny: §f" + reply), false);
+                        client.player.sendSystemMessage(Component.literal("§dJenny: §f" + reply));
                         if (command.matches("jenny (summon|come|stay|winter|beach|boss|lingerie|wave|heart|hug|kiss|dance|status)")) {
                             client.player.connection.sendCommand(command);
                         }
@@ -70,7 +70,7 @@ public final class JennyVoiceAssistant {
                 String message = exception.getMessage() == null ? exception.getClass().getSimpleName() : exception.getMessage();
                 client.execute(() -> {
                     if (client.player != null) {
-                        client.player.displayClientMessage(Component.literal("§cJenny Voice: " + message), false);
+                        client.player.sendSystemMessage(Component.literal("§cJenny Voice: " + message));
                     }
                 });
             } finally {
