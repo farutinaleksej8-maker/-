@@ -11,7 +11,7 @@
 - GitHub Actions build for Forge 1.12.2.
 
 ## Build
-GitHub Actions uses Temurin Java 8, Gradle 5.6.4 and ForgeGradle 3.0.200. Push to `main) or manually run **Build Jenny AI (Forge 1.12.2)**. Download `JennyAI-Forge-1.12.2-JAR` from the workflow run's Artifacts section.
+GitHub Actions uses Temurin Java 8, Gradle 5.6.4 and ForgeGradle 3.0.200. Push to `main` or manually run **Build Jenny AI (Forge 1.12.2)**. Download `JennyAI-Forge-1.12.2-JAR` from the workflow run's Artifacts section.
 
 ## Install
 Put `JennyAI-0.2.3.jar` into `.minecraft/mods` for Minecraft 1.12.2 Forge.
