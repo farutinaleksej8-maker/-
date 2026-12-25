@@ -62,7 +62,7 @@ public class CommandJenny extends CommandBase {
         BlockPos origin = player.getPosition().offset(player.getHorizontalFacing(), 5);
         int radius = 3;
         IBlockState wall = Blocks.PLANKS.getStateFromMeta(0);
-        IBlockState floor = Blocks.OAK_PLANKS.getDefaultState();
+        IBlockState floor = Blocks.PLANKS.getStateFromMeta(0);
         IBlockState roof = Blocks.PLANKS.getStateFromMeta(1);
         for (int x = -radius; x <= radius; x++) {
             for (int z = -radius; z <= radius; z++) {
