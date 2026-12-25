@@ -6,6 +6,7 @@ import net.minecraft.entity.ai.EntityAIWatchClosest;
 import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.ai.EntityAILookIdle;
 import net.minecraft.entity.passive.EntityTameable;
+import net.minecraft.entity.EntityAgeable;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.network.datasync.DataParameter;
 import net.minecraft.network.datasync.DataSerializers;
@@ -88,6 +89,8 @@ public class EntityJenny extends EntityTameable {
         }
         return true;
     }
+
+    @Override public EntityAgeable createChild(EntityAgeable mate) { return null; }
 
     @Override public boolean canBeLeashedTo(EntityPlayer player) { return false; }
     @Override public boolean isBreedingItem(net.minecraft.item.ItemStack stack) { return false; }
