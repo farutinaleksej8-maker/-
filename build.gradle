@@ -4,26 +4,24 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath 'net.minecraftforge.gradle:ForgeGradle:3.0.200'
+        classpath 'net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT'
     }
 }
-apply plugin: 'net.minecraftforge.gradle'
+apply plugin: 'net.minecraftforge.gradle.forge'
 
-version = '0.2.1'
+version = '0.2.2'
 group = 'ru.t0rtik.jennyai'
 archivesBaseName = 'JennyAI'
 
 sourceCompatibility = targetCompatibility = '1.8'
 
 minecraft {
-    mappings channel: 'stable', version: '39-1.12'
+    version = '1.12.2-14.23.5.2768'
+    runDir = 'run'
+    mappings = 'stable_39'
 }
 
 repositories { mavenCentral() }
-
-dependencies {
-    minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2860'
-}
 
 processResources {
     inputs.property 'version', project.version
