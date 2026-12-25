@@ -47,12 +47,11 @@ public final class JennyVoiceAssistant {
                 }
 
                 String python = System.getenv().getOrDefault("JENNY_PYTHON", "python");
-                ProcessBuilder builder = new ProcessBuilder(python, script.toString(), context);
-                builder.redirectError(ProcessBuilder.Redirect.DISCARD);
-                Process process = builder.start();
+                Process process = new ProcessBuilder(python, script.toString(), context)
+                        .redirectErrorStream(true).start();
                 String output = new String(process.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
                 int exit = process.waitFor();
-                if (exit != 0) throw new IllegalStateException("voice helper exit code " + exit);
+                if (exit != 0) throw new IllegalStateException("voice helper exit code " + exit + ": " + output);
 
                 JsonObject result = JsonParser.parseString(output.trim()).getAsJsonObject();
                 String reply = result.has("reply") ? result.get("reply").getAsString() : "Я тебя услышала!";
